@@ -1,0 +1,311 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PROTECT | The Last Signal</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/protect.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+            defer></script>
+
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <header class="navigation">
+
+        <a href="{% url 'dashboard' %}" class="back-link">
+            ← MISSION CONTROL
+        </a>
+
+        <span>AGENT {{ user.username|upper }}</span>
+
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+
+            <p class="eyebrow">
+                NEXUS CYBER DEFENSE / MODULE 02
+            </p>
+
+            <h1>PRO<span>TECT.</span></h1>
+
+            <h2>Digital Safety Assessment</h2>
+
+            <p class="description">
+
+                Evaluate your digital security habits,
+                identify weaknesses and strengthen
+                your personal cyber defense.
+
+            </p>
+
+        </section>
+
+        <div class="assessment-layout">
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <i data-lucide="shield-check"></i>
+
+                    <div>
+
+                        <p class="eyebrow">
+                            SECURITY AUDIT
+                        </p>
+
+                        <h2>Evaluate Your Protection</h2>
+
+                    </div>
+
+                </div>
+
+                <p class="instructions">
+
+                    Enable each option that accurately
+                    describes your current security habits.
+
+                </p>
+
+                <form id="assessment-form"
+                      data-api="{% url 'assessment_api' %}">
+
+                    {% csrf_token %}
+
+                    <label class="question">
+
+                        <i data-lucide="fingerprint"></i>
+
+                        <div class="question-text">
+
+                            <h3>Two-Factor Authentication</h3>
+
+                            <p>
+                                I use two-factor authentication
+                                on important accounts.
+                            </p>
+
+                        </div>
+
+                        <input type="checkbox"
+                               name="two_factor_auth"
+                               class="switch">
+
+                    </label>
+
+                    <label class="question">
+
+                        <i data-lucide="key-round"></i>
+
+                        <div class="question-text">
+
+                            <h3>Password Security</h3>
+
+                            <p>
+                                I use strong and unique
+                                passwords for different accounts.
+                            </p>
+
+                        </div>
+
+                        <input type="checkbox"
+                               name="unique_passwords"
+                               class="switch">
+
+                    </label>
+
+                    <label class="question">
+
+                        <i data-lucide="refresh-cw"></i>
+
+                        <div class="question-text">
+
+                            <h3>Software Updates</h3>
+
+                            <p>
+                                I regularly update my
+                                devices and applications.
+                            </p>
+
+                        </div>
+
+                        <input type="checkbox"
+                               name="software_updates"
+                               class="switch">
+
+                    </label>
+
+                    <label class="question">
+
+                        <i data-lucide="database-backup"></i>
+
+                        <div class="question-text">
+
+                            <h3>Data Backups</h3>
+
+                            <p>
+                                I regularly back up
+                                important files securely.
+                            </p>
+
+                        </div>
+
+                        <input type="checkbox"
+                               name="regular_backups"
+                               class="switch">
+
+                    </label>
+
+                    <label class="question">
+
+                        <i data-lucide="link"></i>
+
+                        <div class="question-text">
+
+                            <h3>Phishing Protection</h3>
+
+                            <p>
+                                I verify suspicious links
+                                and messages before responding.
+                            </p>
+
+                        </div>
+
+                        <input type="checkbox"
+                               name="verify_links"
+                               class="switch">
+
+                    </label>
+
+                    <label class="question">
+
+                        <i data-lucide="siren"></i>
+
+                        <div class="question-text">
+
+                            <h3>Cybercrime Awareness</h3>
+
+                            <p>
+                                I know how and where
+                                to report cybercrime.
+                            </p>
+
+                        </div>
+
+                        <input type="checkbox"
+                               name="reporting_awareness"
+                               class="switch">
+
+                    </label>
+
+                    <button type="submit"
+                            id="submit-button">
+
+                        ANALYZE MY SECURITY
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </button>
+
+                    <p id="form-message"
+                       role="status"></p>
+
+                </form>
+
+            </section>
+
+            <section class="panel result-panel">
+
+                <p class="eyebrow">
+                    PERSONAL SECURITY INTELLIGENCE
+                </p>
+
+                <h2>Cyber Safety Score</h2>
+
+                <div class="score-ring" id="score-ring">
+
+                    <div class="score-inner">
+
+                        <strong id="score-value">--</strong>
+
+                        <span>SAFETY SCORE</span>
+
+                    </div>
+
+                </div>
+
+                <h2 id="security-level">
+                    Assessment Pending
+                </h2>
+
+                <p id="score-description">
+
+                    Complete your assessment to generate
+                    your personalized security report.
+
+                </p>
+
+                <div class="result-divider"></div>
+
+                <h3 class="recommendation-heading">
+
+                    <i data-lucide="list-checks"></i>
+
+                    Recommended Actions
+
+                </h3>
+
+                <div id="recommendations">
+
+                    <p class="placeholder">
+
+                        Your personalized recommendations
+                        will appear here.
+
+                    </p>
+
+                </div>
+
+                <p id="assessment-date"></p>
+
+            </section>
+
+        </div>
+
+        <footer>
+
+            <i data-lucide="info"></i>
+
+            This assessment evaluates self-reported
+            security habits. It does not scan your device
+            or guarantee protection against cyberattacks.
+
+        </footer>
+
+    </main>
+
+    <script src="{% static 'js/protect.js' %}"
+            defer></script>
+
+</body>
+
+</html>

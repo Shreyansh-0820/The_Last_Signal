@@ -1,0 +1,195 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agent Registration | NEXUS</title>
+
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="auth-background"></div>
+
+    <nav class="auth-nav">
+
+        <a href="{% url 'home' %}" class="brand">
+            ◈ NEXUS<span>.</span>
+        </a>
+
+        <div class="connection">
+            <span class="status-dot"></span>
+            RECRUITMENT OPEN
+        </div>
+
+    </nav>
+
+    <main class="auth-container">
+
+        <section class="visual-panel">
+
+            <div class="visual-content">
+
+                <div class="scanner">
+
+                    <div class="scanner-ring ring-one"></div>
+                    <div class="scanner-ring ring-two"></div>
+                    <div class="scanner-ring ring-three"></div>
+
+                    <div class="scanner-line"></div>
+
+                    <div class="scanner-symbol">◈</div>
+
+                </div>
+
+                <p class="tag">NEXUS RECRUITMENT DIVISION</p>
+
+                <h1>BECOME AN<br>INVESTIGATOR<span>.</span></h1>
+
+                <p class="visual-description">
+                    Three missions. One hidden truth.
+                    Your investigation begins here.
+                </p>
+
+                <div class="security-label">
+                    NEW AGENT ENROLLMENT // ACTIVE
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="form-panel">
+
+            <div class="form-box">
+
+                <p class="tag">02 // RECRUITMENT</p>
+
+                <h2>REQUEST CLEARANCE<span>.</span></h2>
+
+                <p class="subtitle">
+                    Create your classified investigator identity.
+                </p>
+
+                {% if form.errors %}
+
+                    <div class="error-message">
+
+                        {% for field in form %}
+
+                            {% for error in field.errors %}
+
+                                <p>{{ error }}</p>
+
+                            {% endfor %}
+
+                        {% endfor %}
+
+                        {% for error in form.non_field_errors %}
+
+                            <p>{{ error }}</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="input-group">
+
+                        <label for="username">CHOOSE AGENT ID</label>
+
+                        <input
+                            type="text"
+                            name="username"
+                            id="username"
+                            value="{{ form.username.value|default_if_none:'' }}"
+                            placeholder="Create your agent ID"
+                            autocomplete="username"
+                            maxlength="150"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="password1">CREATE ACCESS KEY</label>
+
+                        <input
+                            type="password"
+                            name="password1"
+                            id="password1"
+                            placeholder="Create a strong password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="password2">CONFIRM ACCESS KEY</label>
+
+                        <input
+                            type="password"
+                            name="password2"
+                            id="password2"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        INITIALIZE IDENTITY
+                        <span>↗</span>
+                    </button>
+
+                </form>
+
+                <div class="auth-switch">
+
+                    Already an investigator?
+
+                    <a href="{% url 'login' %}">
+                        AGENT LOGIN
+                    </a>
+
+                </div>
+
+                <a href="{% url 'home' %}" class="back-link">
+                    ← RETURN TO BASE
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="auth-footer">
+
+        <span>NEXUS INTELLIGENCE NETWORK</span>
+
+        <span>RECRUITMENT PROTOCOL // NX-0705</span>
+
+    </footer>
+
+</body>
+</html>

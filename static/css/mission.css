@@ -1,0 +1,889 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050b14;
+    color: #dce9f4;
+    font-family: 'Manrope', sans-serif;
+    min-height: 100vh;
+    isolation: isolate;
+}
+
+.mission-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 11, 20, 0.97),
+            rgba(5, 11, 20, 0.25)
+        ),
+        url('../images/mission1.jpg') center / cover;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 25px 6%;
+    border-bottom: 1px solid #527b9d55;
+    background: rgba(5, 11, 20, 0.7);
+    backdrop-filter: blur(15px);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.navigation a {
+    color: #b4d5e7;
+    text-decoration: none;
+}
+
+.mission-container {
+    width: min(90%, 750px);
+    margin: 45px 6%;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #91a4b7;
+}
+
+h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(45px, 6vw, 85px);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: 4px;
+    margin: 20px 0;
+}
+
+.description {
+    color: #a8b8c8;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 25px;
+}
+
+.terminal {
+    border: 1px solid #527b9d;
+    background: rgba(5, 15, 26, 0.85);
+    backdrop-filter: blur(15px);
+}
+
+.terminal-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 20px;
+    background: #142235;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #57c7ff;
+}
+
+.terminal-body {
+    padding: 25px;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 2;
+    color: #91a4b7;
+}
+
+.encrypted-code {
+    font-size: clamp(24px, 5vw, 42px);
+    letter-spacing: 6px;
+    text-align: center;
+    color: #b4d5e7;
+    padding: 25px 10px;
+    margin: 20px 0;
+    border: 1px dashed #527b9d;
+    background: rgba(87, 199, 255, 0.05);
+    text-shadow: 0 0 20px #57c7ff55;
+}
+
+.answer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.answer-form label {
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.answer-form input {
+    padding: 18px;
+    background: rgba(5, 11, 20, 0.9);
+    border: 1px solid #527b9d;
+    color: #dce9f4;
+    font-size: 22px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    outline: none;
+    width: 100%;
+}
+
+.answer-form input:focus {
+    border-color: #57c7ff;
+}
+
+.submit-button {
+    display: block;
+    text-align: center;
+    padding: 16px;
+    background: #d9ab65;
+    border: none;
+    color: #050b14;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.submit-button:hover {
+    background: #f4d29c;
+}
+
+.hint-button {
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: transparent;
+    border: 1px solid #527b9d;
+    color: #b4d5e7;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+#hint {
+    padding: 15px;
+    margin-top: 12px;
+    background: #142235;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.error {
+    color: #ff7788;
+    font-size: 13px;
+}
+
+.success {
+    color: #80d9bb;
+    padding: 20px 0;
+}
+
+.reward {
+    margin-top: 25px;
+    color: #d9ab65;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+/* Mission 02 — Classified Archives */
+
+.mission-two-bg {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 11, 20, 0.97),
+            rgba(5, 11, 20, 0.35)
+        ),
+        url('../images/mission2.jpg') center / cover;
+}
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+    align-items: start;
+}
+
+.archive-card {
+    background: rgba(10, 24, 39, 0.85);
+    border: 1px solid #527b9d66;
+    backdrop-filter: blur(12px);
+    transition: 0.3s;
+}
+
+.archive-card:hover {
+    border-color: #57c7ff;
+    transform: translateY(-3px);
+}
+
+.archive-card[open] {
+    border-color: #57c7ff;
+    box-shadow: 0 0 20px #57c7ff15;
+}
+
+.archive-card summary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.archive-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.file-icon {
+    font-size: 35px;
+    color: #57c7ff;
+}
+
+.archive-card strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+}
+
+.archive-card small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #91a4b7;
+}
+
+.archive-content {
+    padding: 20px;
+    border-top: 1px solid #527b9d55;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 2;
+    color: #b4d5e7;
+    background: rgba(5, 11, 20, 0.6);
+}
+
+@media (max-width: 600px) {
+
+    .archive-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* Mission 03 — The Final Breach */
+
+.mission-three-bg {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 11, 20, 0.97),
+            rgba(5, 11, 20, 0.3)
+        ),
+        url('../images/mission3.jpg') center / cover;
+}
+
+.vault-scanner {
+    width: 160px;
+    height: 160px;
+    position: relative;
+    margin: 10px auto 30px;
+    display: grid;
+    place-items: center;
+}
+
+.vault-ring {
+    position: absolute;
+    inset: 0;
+    border: 2px dashed #57c7ff;
+    border-radius: 50%;
+    animation: vault-spin 15s linear infinite;
+}
+
+.ring-two {
+    inset: 18px;
+    border-color: #d9ab65;
+    animation-direction: reverse;
+    animation-duration: 10s;
+}
+
+.vault-core {
+    font-size: 65px;
+    color: #57c7ff;
+    text-shadow: 0 0 30px #57c7ff;
+    animation: vault-pulse 3s ease-in-out infinite;
+}
+
+@keyframes vault-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes vault-pulse {
+    50% {
+        opacity: 0.4;
+        transform: scale(0.9);
+    }
+}
+
+.intelligence-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.intel-card {
+    padding: 20px;
+    border: 1px solid #527b9d66;
+    background: rgba(10, 24, 39, 0.85);
+    backdrop-filter: blur(12px);
+}
+
+.intel-card small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #91a4b7;
+}
+
+.intel-card h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    letter-spacing: 3px;
+    margin: 12px 0;
+}
+
+.intel-card p {
+    font-size: 13px;
+    color: #91a4b7;
+    line-height: 1.7;
+}
+
+.intel-card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #57c7ff;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+
+/* Cinematic Victory Screen */
+
+.victory-bg {
+    background:
+        linear-gradient(
+            rgba(5, 11, 20, 0.65),
+            rgba(5, 11, 20, 0.98)
+        ),
+        url('../images/dashboard-bg.jpg') center / cover;
+}
+
+.victory-container {
+    width: min(90%, 900px);
+    margin: 50px auto;
+    text-align: center;
+    animation: victory-enter 1.5s ease both;
+}
+
+@keyframes victory-enter {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.victory-emblem {
+    font-size: 85px;
+    color: #d9ab65;
+    text-shadow: 0 0 45px #d9ab6577;
+    margin-bottom: 20px;
+}
+
+.victory-container h1 {
+    font-size: clamp(55px, 9vw, 120px);
+    letter-spacing: 6px;
+}
+
+.victory-container h1 span {
+    color: #d9ab65;
+}
+
+.victory-subtitle {
+    font-size: 15px;
+    color: #a8b8c8;
+    line-height: 1.8;
+}
+
+.revelation {
+    margin: 35px 0;
+    text-align: left;
+    border: 1px solid #d9ab6566;
+    background: rgba(5, 15, 26, 0.9);
+    backdrop-filter: blur(15px);
+}
+
+.revelation-content {
+    padding: 35px;
+}
+
+.revelation-content h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.revelation-content p {
+    line-height: 1.9;
+    color: #b4c4d5;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.revelation-content .final-message {
+    font-size: 19px;
+    color: #d9ab65;
+    border-left: 2px solid #d9ab65;
+    padding-left: 20px;
+    margin-top: 30px;
+}
+
+.victory-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.victory-stats div {
+    padding: 20px 10px;
+    border: 1px solid #527b9d66;
+    background: rgba(10, 24, 39, 0.8);
+}
+
+.victory-stats small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #91a4b7;
+}
+
+.victory-stats strong {
+    display: block;
+    margin-top: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    color: #d9ab65;
+}
+
+.ending-text {
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #91a4b7;
+}
+
+@media (max-width: 600px) {
+
+    .intelligence-grid,
+    .victory-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .revelation-content {
+        padding: 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vault-ring,
+    .vault-core,
+    .victory-container {
+        animation: none;
+    }
+
+}
+/* ========================================
+   CYBER DEFENSE TRAINING MODULE
+======================================== */
+
+.threat-label {
+    color: #ff7777;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.email-evidence {
+    background: rgba(5, 11, 20, 0.8);
+    border: 1px solid rgba(145, 164, 183, 0.2);
+    padding: 25px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.email-evidence strong {
+    color: #57c7ff;
+}
+
+.email-evidence hr {
+    border: 0;
+    border-top: 1px solid rgba(145, 164, 183, 0.2);
+    margin: 20px 0;
+}
+
+.fake-link {
+    display: inline-block;
+    padding: 12px 25px;
+    background: rgba(255, 80, 80, 0.08);
+    border: 1px dashed #ff7777;
+    color: #ff9999;
+    margin: 15px 0;
+    cursor: not-allowed;
+    letter-spacing: 2px;
+}
+
+.simulation-note {
+    color: #91a4b7;
+    font-size: 11px;
+}
+
+.investigation-panel {
+    margin-top: 25px;
+}
+
+.evidence-card {
+    border: 1px solid rgba(87, 199, 255, 0.18);
+    background: rgba(87, 199, 255, 0.035);
+    padding: 18px;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.evidence-card:hover,
+.evidence-card[open] {
+    border-color: #57c7ff;
+    background: rgba(87, 199, 255, 0.07);
+}
+
+.evidence-card summary {
+    color: #57c7ff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.evidence-card p {
+    color: #b8c9d8;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.response-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.response-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid rgba(145, 164, 183, 0.2);
+    background: rgba(16, 30, 48, 0.65);
+    cursor: pointer;
+    transition: 0.3s;
+    line-height: 1.6;
+}
+
+.response-option:hover {
+    border-color: #57c7ff;
+    background: rgba(87, 199, 255, 0.07);
+}
+
+.response-option:has(input:checked) {
+    border-color: #d9ab65;
+    background: rgba(217, 171, 101, 0.1);
+    color: #f4d29c;
+}
+
+.response-option input {
+    accent-color: #d9ab65;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.response-form .submit-button {
+    margin-top: 10px;
+}
+
+.security-guide {
+    background: rgba(87, 199, 255, 0.04);
+    border-left: 3px solid #57c7ff;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.security-guide h3 {
+    color: #57c7ff;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.security-guide ol {
+    padding-left: 20px;
+}
+
+.security-guide li {
+    margin-bottom: 15px;
+    line-height: 1.8;
+    color: #dce9f4;
+}
+
+.official-link {
+    color: #57c7ff;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.official-link:hover {
+    color: #d9ab65;
+}
+
+@media (max-width: 600px) {
+
+    .email-evidence,
+    .security-guide {
+        padding: 15px;
+    }
+
+    .response-option {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+}
+/* ========================================
+   MISSION 02 - MALWARE INVESTIGATION
+======================================== */
+
+.diagnostic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.critical-status {
+    color: #ff7777 !important;
+}
+
+.infection-indicator {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ff5555;
+    box-shadow: 0 0 20px #ff5555;
+    animation: infectionPulse 1.5s infinite;
+}
+
+@keyframes infectionPulse {
+
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 10px #ff5555;
+    }
+
+    50% {
+        opacity: 0.4;
+        box-shadow: 0 0 25px #ff5555;
+    }
+
+}
+
+.diagnostic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.diagnostic-card {
+    padding: 20px;
+    background: rgba(5, 11, 20, 0.8);
+    border: 1px solid rgba(145, 164, 183, 0.2);
+}
+
+.diagnostic-card small {
+    display: block;
+    color: #91a4b7;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.diagnostic-card strong {
+    display: block;
+    font-size: clamp(16px, 3vw, 26px);
+    color: #dce9f4;
+    overflow-wrap: anywhere;
+}
+
+.diagnostic-track {
+    height: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.diagnostic-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #d9ab65,
+        #ff5555
+    );
+    box-shadow: 0 0 10px #ff5555;
+}
+
+.system-alert {
+    border: 1px solid rgba(255, 85, 85, 0.35);
+    border-left: 3px solid #ff5555;
+    background: rgba(255, 85, 85, 0.06);
+    color: #ff9999;
+    padding: 18px;
+    margin: 20px 0;
+    line-height: 1.7;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+
+    .diagnostic-card {
+        padding: 12px;
+    }
+
+    .diagnostic-grid {
+        gap: 10px;
+    }
+
+    .diagnostic-card small {
+        letter-spacing: 1px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .infection-indicator {
+        animation: none;
+    }
+
+}
+/* ========================================
+   MISSION 03 - RANSOMWARE RESPONSE
+======================================== */
+
+.ransomware-alert {
+    text-align: center;
+    padding: 35px 20px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 85, 85, 0.4);
+    background: radial-gradient(
+        ellipse at top,
+        rgba(255, 50, 50, 0.12),
+        rgba(5, 11, 20, 0.95)
+    );
+}
+
+.breach-symbol {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 25px;
+    border: 2px solid #ff5555;
+    border-radius: 50%;
+    color: #ff5555;
+    font-size: 42px;
+    font-weight: 700;
+    box-shadow: 0 0 30px rgba(255, 85, 85, 0.3);
+    animation: infectionPulse 2s infinite;
+}
+
+.ransomware-alert h2 {
+    color: #ff7777;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(28px, 5vw, 45px);
+    letter-spacing: 3px;
+    margin: 15px 0;
+}
+
+.ransomware-alert p {
+    line-height: 1.8;
+}
+
+.ransom-demand {
+    display: inline-block;
+    padding: 12px 25px;
+    margin: 20px 0;
+    border: 1px dashed #ff5555;
+    color: #ff7777;
+    background: rgba(255, 85, 85, 0.08);
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.final-clearance {
+    padding: 35px 20px;
+    text-align: center;
+    margin: 30px 0;
+    border: 1px solid rgba(217, 171, 101, 0.5);
+    background: radial-gradient(
+        ellipse at center,
+        rgba(217, 171, 101, 0.12),
+        rgba(5, 11, 20, 0.8)
+    );
+}
+
+.final-clearance h2 {
+    color: #d9ab65;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin: 15px 0;
+}
+
+.final-clearance strong {
+    display: block;
+    font-size: 45px;
+    color: #d9ab65;
+    margin: 15px 0;
+}
+
+.final-clearance p {
+    color: #91a4b7;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .breach-symbol {
+        animation: none;
+    }
+
+}

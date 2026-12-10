@@ -1,0 +1,484 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>The Final Breach | The Last Signal</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/mission.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="mission-background mission-three-bg"></div>
+
+    <header class="navigation">
+
+        <a href="{% url 'dashboard' %}">
+            ← MISSION CONTROL
+        </a>
+
+        <span>AGENT {{ user.username|upper }}</span>
+
+    </header>
+
+    <main class="mission-container">
+
+        <p class="eyebrow">
+            NEXUS CYBER DEFENSE / FINAL MISSION
+        </p>
+
+        <h1>THE FINAL BREACH</h1>
+
+        <p class="description">
+
+            NEXUS has suffered a major ransomware attack.
+            Confidential files have been encrypted and
+            critical systems are unavailable.
+
+            Investigate the breach and initiate a safe
+            recovery operation.
+
+        </p>
+
+        {% if progress.mission3_completed %}
+
+        <section class="terminal">
+
+            <div class="terminal-header">
+                INCIDENT RESPONSE SUCCESSFUL
+            </div>
+
+            <div class="terminal-body">
+
+                <h2 class="success">
+                    FINAL MISSION COMPLETED
+                </h2>
+
+                <p class="reward">+300 XP</p>
+
+                <h3>What did you learn?</h3>
+
+                <p>
+
+                    Ransomware is a type of malware that
+                    locks or encrypts files and demands
+                    payment for their recovery.
+
+                    Paying the ransom does not guarantee
+                    that the attacker will restore your data.
+
+                </p>
+
+                <div class="security-guide">
+
+                    <h3>RANSOMWARE RESPONSE PROTOCOL</h3>
+
+                    <ol>
+
+                        <li>
+                            Immediately isolate affected
+                            devices from the network.
+                        </li>
+
+                        <li>
+                            Notify the organization's IT
+                            and cybersecurity response team.
+                        </li>
+
+                        <li>
+                            Preserve ransom notes, security
+                            logs and other available evidence.
+                        </li>
+
+                        <li>
+                            Do not connect clean backup
+                            drives to infected systems.
+                        </li>
+
+                        <li>
+                            Do not rush into paying
+                            the ransom.
+                        </li>
+
+                        <li>
+                            Identify and remove the threat
+                            with qualified security assistance.
+                        </li>
+
+                        <li>
+                            Restore affected systems using
+                            verified clean backups after
+                            the threat has been contained.
+                        </li>
+
+                        <li>
+                            Reset compromised credentials,
+                            update software and strengthen
+                            security controls.
+                        </li>
+
+                    </ol>
+
+                </div>
+
+                <div class="security-guide">
+
+                    <h3>HOW TO PREVENT RANSOMWARE</h3>
+
+                    <ol>
+
+                        <li>
+                            Maintain regular offline or
+                            protected backups.
+                        </li>
+
+                        <li>
+                            Keep operating systems and
+                            applications updated.
+                        </li>
+
+                        <li>
+                            Avoid suspicious attachments
+                            and untrusted downloads.
+                        </li>
+
+                        <li>
+                            Enable multi-factor authentication.
+                        </li>
+
+                        <li>
+                            Use trusted endpoint security
+                            software.
+                        </li>
+
+                        <li>
+                            Restrict unnecessary administrator
+                            privileges.
+                        </li>
+
+                    </ol>
+
+                </div>
+
+                <div class="final-clearance">
+
+                    <p>CYBER DEFENSE TRAINING</p>
+
+                    <h2>ALL MISSIONS COMPLETED</h2>
+
+                    <strong>{{ progress.xp }} XP</strong>
+
+                    <p>{{ progress.rank }}</p>
+
+                </div>
+
+                <a href="{% url 'victory' %}"
+                   class="submit-button">
+
+                    ACCESS FINAL REPORT →
+
+                </a>
+
+            </div>
+
+        </section>
+
+        {% else %}
+
+        <section class="terminal">
+
+            <div class="terminal-header">
+
+                EMERGENCY ALERT // NEXUS CENTRAL SERVER
+
+                <span class="threat-label">
+                    CRITICAL
+                </span>
+
+            </div>
+
+            <div class="terminal-body">
+
+                <div class="ransomware-alert">
+
+                    <div class="breach-symbol">!</div>
+
+                    <p class="eyebrow">
+                        SIMULATED RANSOM MESSAGE
+                    </p>
+
+                    <h2>YOUR FILES ARE LOCKED</h2>
+
+                    <p>
+
+                        Your confidential documents have
+                        been encrypted.
+
+                        Payment is demanded in exchange
+                        for a recovery key.
+
+                    </p>
+
+                    <div class="ransom-demand">
+
+                        PAYMENT DEMANDED
+
+                    </div>
+
+                    <p class="simulation-note">
+
+                        Fictional ransomware incident.
+                        No actual files have been encrypted.
+
+                    </p>
+
+                </div>
+
+                <div class="diagnostic-grid">
+
+                    <div class="diagnostic-card">
+
+                        <small>FILES AFFECTED</small>
+
+                        <strong class="critical-status">
+                            1,248
+                        </strong>
+
+                    </div>
+
+                    <div class="diagnostic-card">
+
+                        <small>INFECTED SYSTEMS</small>
+
+                        <strong class="critical-status">
+                            07
+                        </strong>
+
+                    </div>
+
+                    <div class="diagnostic-card">
+
+                        <small>SERVER STATUS</small>
+
+                        <strong class="critical-status">
+                            OFFLINE
+                        </strong>
+
+                    </div>
+
+                    <div class="diagnostic-card">
+
+                        <small>BACKUP STATUS</small>
+
+                        <strong style="color: #57c7ff;">
+                            AVAILABLE
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="terminal investigation-panel">
+
+            <div class="terminal-header">
+                CLASSIFIED EVIDENCE // BREACH ANALYSIS
+            </div>
+
+            <div class="terminal-body">
+
+                <details class="evidence-card">
+
+                    <summary>
+                        01 — File System Analysis
+                    </summary>
+
+                    <p>
+
+                        Financial reports, employee records
+                        and confidential documents are
+                        inaccessible.
+
+                        <br><br>
+
+                        Multiple files have unexpected
+                        extensions and cannot be opened.
+
+                    </p>
+
+                </details>
+
+                <details class="evidence-card">
+
+                    <summary>
+                        02 — Security Logs
+                    </summary>
+
+                    <p>
+
+                        Security logs indicate unauthorized
+                        file modifications across several
+                        connected systems.
+
+                        <br><br>
+
+                        The affected systems must be
+                        isolated to limit further damage.
+
+                    </p>
+
+                </details>
+
+                <details class="evidence-card">
+
+                    <summary>
+                        03 — Backup Intelligence
+                    </summary>
+
+                    <p>
+
+                        A protected offline backup was
+                        created before the incident.
+
+                        <br><br>
+
+                        Its integrity must be verified
+                        before restoration.
+
+                    </p>
+
+                </details>
+
+                <details class="evidence-card">
+
+                    <summary>
+                        04 — Attacker Communication
+                    </summary>
+
+                    <p>
+
+                        The attacker claims that payment
+                        will restore access to all files.
+
+                        <br><br>
+
+                        There is no guarantee that payment
+                        will result in successful recovery.
+
+                    </p>
+
+                </details>
+
+            </div>
+
+        </section>
+
+        <section class="terminal investigation-panel">
+
+            <div class="terminal-header">
+                FINAL DECISION // RECOVERY STRATEGY
+            </div>
+
+            <div class="terminal-body">
+
+                <h3>
+
+                    Agent, select the safest recovery strategy.
+
+                </h3>
+
+                <form method="POST" class="response-form">
+
+                    {% csrf_token %}
+
+                    <label class="response-option">
+
+                        <input type="radio"
+                               name="answer"
+                               value="PAY"
+                               required>
+
+                        Immediately pay the attacker
+                        and trust their recovery promise.
+
+                    </label>
+
+                    <label class="response-option">
+
+                        <input type="radio"
+                               name="answer"
+                               value="BACKUP">
+
+                        Connect the offline backup directly
+                        to the infected server and restore files.
+
+                    </label>
+
+                    <label class="response-option">
+
+                        <input type="radio"
+                               name="answer"
+                               value="DELETE">
+
+                        Delete all encrypted files and
+                        security logs immediately.
+
+                    </label>
+
+                    <label class="response-option">
+
+                        <input type="radio"
+                               name="answer"
+                               value="RECOVER">
+
+                        Isolate affected systems, notify
+                        the security team, preserve evidence,
+                        remove the threat and restore
+                        verified clean backups.
+
+                    </label>
+
+                    {% if error %}
+
+                        <p class="error">
+                            {{ error }}
+                        </p>
+
+                    {% endif %}
+
+                    <button type="submit"
+                            class="submit-button">
+
+                        EXECUTE FINAL RESPONSE →
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+</body>
+
+</html>

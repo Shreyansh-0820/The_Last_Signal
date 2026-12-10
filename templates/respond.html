@@ -1,0 +1,319 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>RESPOND | The Last Signal</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/protect.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/respond.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+            defer></script>
+
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <header class="navigation">
+
+        {% if user.is_authenticated %}
+
+        <a href="{% url 'dashboard' %}" class="back-link">
+            ← MISSION CONTROL
+        </a>
+
+        {% else %}
+
+        <a href="{% url 'home' %}" class="back-link">
+            ← RETURN TO BASE
+        </a>
+
+        {% endif %}
+
+        <span>EMERGENCY RESPONSE NETWORK</span>
+
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+
+            <p class="eyebrow">
+                NEXUS CYBER DEFENSE / MODULE 03
+            </p>
+
+            <h1>RES<span class="red-text">POND.</span></h1>
+
+            <h2>Cyber First Aid Center</h2>
+
+            <p class="description">
+
+                Experiencing a cyberattack or digital fraud?
+                Select your incident to receive immediate
+                response and recovery guidance.
+
+            </p>
+
+        </section>
+
+        <section class="emergency-banner">
+
+            <div class="emergency-icon">
+
+                <i data-lucide="siren"></i>
+
+            </div>
+
+            <div class="emergency-info">
+
+                <p class="eyebrow">
+                    FINANCIAL CYBER FRAUD / INDIA
+                </p>
+
+                <h2>Act Immediately.</h2>
+
+                <p>
+                    Contact your bank and call the
+                    national financial cyber fraud helpline.
+                </p>
+
+            </div>
+
+            <a href="tel:1930" class="helpline">
+
+                <i data-lucide="phone-call"></i>
+
+                1930
+
+            </a>
+
+        </section>
+
+        <section class="incident-section">
+
+            <p class="eyebrow">
+                INCIDENT CLASSIFICATION
+            </p>
+
+            <h2 class="section-title">
+                What happened to you?
+            </h2>
+
+            <div class="incident-grid">
+
+                {% for slug, incident in incidents.items %}
+
+                <button type="button"
+                        class="incident-card"
+                        data-api="{% url 'incident_api' slug %}"
+                        aria-pressed="false">
+
+                    <i data-lucide="{{ incident.icon }}"></i>
+
+                    <small>{{ incident.priority }}</small>
+
+                    <h3>{{ incident.title }}</h3>
+
+                    <p>{{ incident.description }}</p>
+
+                    <span class="incident-action">
+
+                        GET ASSISTANCE →
+
+                    </span>
+
+                </button>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <p id="response-message" role="status"></p>
+
+        <section id="response-panel"
+                 class="panel response-panel"
+                 hidden>
+
+            <div class="response-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        PERSONALIZED INCIDENT RESPONSE
+                    </p>
+
+                    <h2 id="incident-title"></h2>
+
+                </div>
+
+                <span id="incident-priority"></span>
+
+            </div>
+
+            <div class="immediate-action">
+
+                <i data-lucide="alert-triangle"></i>
+
+                <div>
+
+                    <h3>IMMEDIATE ACTION</h3>
+
+                    <p id="immediate-action"></p>
+
+                </div>
+
+            </div>
+
+            <h3 class="guide-heading">
+                Step-by-Step Recovery Protocol
+            </h3>
+
+            <p class="description">
+                Mark each step as you complete it.
+            </p>
+
+            <div class="recovery-progress">
+
+                <span id="recovery-count">
+                    0 steps completed
+                </span>
+
+                <div class="recovery-track">
+
+                    <div id="recovery-fill"></div>
+
+                </div>
+
+            </div>
+
+            <div id="recovery-steps"></div>
+
+            <div class="advice-grid">
+
+                <article class="advice-panel avoid-panel">
+
+                    <h3>
+
+                        <i data-lucide="shield-alert"></i>
+
+                        What Not To Do
+
+                    </h3>
+
+                    <ul id="avoid-list"></ul>
+
+                </article>
+
+                <article class="advice-panel prevention-panel">
+
+                    <h3>
+
+                        <i data-lucide="shield-check"></i>
+
+                        Future Prevention
+
+                    </h3>
+
+                    <ul id="prevention-list"></ul>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="official-resources">
+
+            <p class="eyebrow">
+                VERIFIED ASSISTANCE CHANNELS
+            </p>
+
+            <h2 class="section-title">
+                Official Resources
+            </h2>
+
+            <div class="resource-grid">
+
+                <a href="https://cybercrime.gov.in/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i data-lucide="landmark"></i>
+
+                    <h3>National Cyber Crime Portal</h3>
+
+                    <p>Report cybercrime incidents in India.</p>
+
+                    <span>VISIT PORTAL ↗</span>
+
+                </a>
+
+                <a href="https://www.sancharsaathi.gov.in/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i data-lucide="smartphone"></i>
+
+                    <h3>Sanchar Saathi</h3>
+
+                    <p>Access lost or stolen mobile services.</p>
+
+                    <span>VISIT PORTAL ↗</span>
+
+                </a>
+
+                <a href="https://www.cert-in.org.in/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i data-lucide="shield-check"></i>
+
+                    <h3>CERT-In</h3>
+
+                    <p>Cybersecurity advisories and resources.</p>
+
+                    <span>VISIT PORTAL ↗</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <footer>
+
+            <i data-lucide="info"></i>
+
+            This platform provides general educational
+            cybersecurity guidance. It does not directly
+            recover accounts, remove malware, submit complaints
+            or guarantee financial recovery.
+
+        </footer>
+
+    </main>
+
+    <script src="{% static 'js/respond.js' %}"
+            defer></script>
+
+</body>
+
+</html>

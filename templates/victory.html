@@ -1,0 +1,520 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cyber Readiness Report | The Last Signal</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/report.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+            defer></script>
+
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <!-- Navigation -->
+
+    <header class="navigation">
+
+        <a href="{% url 'dashboard' %}" class="back-link">
+
+            <i data-lucide="arrow-left"></i>
+
+            MISSION CONTROL
+
+        </a>
+
+        <div class="brand">
+
+            <i data-lucide="audio-lines"></i>
+
+            THE LAST SIGNAL
+
+        </div>
+
+        <span class="online">
+
+            <span class="status-dot"></span>
+
+            SYSTEM ONLINE
+
+        </span>
+
+    </header>
+
+    <main class="report-container">
+
+        <!-- Report Heading -->
+
+        <section class="report-heading">
+
+            <div class="report-emblem">
+
+                <i data-lucide="shield-check"></i>
+
+            </div>
+
+            <p class="eyebrow">
+
+                NEXUS CYBER DEFENSE NETWORK
+
+            </p>
+
+            <h1>CYBER READINESS <span>REPORT.</span></h1>
+
+            <p class="description">
+
+                Your personalized cybersecurity training
+                and digital safety overview.
+
+            </p>
+
+            <div class="completion-badge">
+
+                <i data-lucide="check-circle"></i>
+
+                TRAINING COMPLETED
+
+            </div>
+
+        </section>
+
+        <!-- Agent Profile -->
+
+        <section class="panel agent-panel">
+
+            <div class="agent-avatar">
+
+                {{ user.username|first|upper }}
+
+            </div>
+
+            <div class="agent-details">
+
+                <p class="eyebrow">AGENT PROFILE</p>
+
+                <h2>{{ user.username|upper }}</h2>
+
+                <span class="agent-rank">
+
+                    {{ progress.rank }}
+
+                </span>
+
+            </div>
+
+            <div class="completion-date">
+
+                <small>TRAINING COMPLETED ON</small>
+
+                <strong>
+
+                    {{ progress.completed_at|date:"d M Y" }}
+
+                </strong>
+
+            </div>
+
+        </section>
+
+        <!-- Training Statistics -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+
+                <i data-lucide="zap"></i>
+
+                <small>EXPERIENCE EARNED</small>
+
+                <h2>{{ progress.xp }}</h2>
+
+                <p>TOTAL XP</p>
+
+            </article>
+
+            <article class="stat-card">
+
+                <i data-lucide="target"></i>
+
+                <small>MISSIONS COMPLETED</small>
+
+                <h2>{{ progress.completed_missions }}/3</h2>
+
+                <p>TRAINING SIMULATIONS</p>
+
+            </article>
+
+            <article class="stat-card">
+
+                <i data-lucide="chart-no-axes-combined"></i>
+
+                <small>TRAINING PROGRESS</small>
+
+                <h2>{{ progress.progress_percentage }}%</h2>
+
+                <p>PROGRAM COMPLETION</p>
+
+            </article>
+
+        </section>
+
+        <!-- Training Performance -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+
+                <i data-lucide="crosshair"></i>
+
+                <div>
+
+                    <p class="eyebrow">MODULE 01 / TRAIN</p>
+
+                    <h2>Training Performance</h2>
+
+                </div>
+
+            </div>
+
+            <div class="mission-result">
+
+                <div class="mission-icon">
+
+                    <i data-lucide="mail-warning"></i>
+
+                </div>
+
+                <div class="mission-info">
+
+                    <h3>The Phishing Trap</h3>
+
+                    <p>Phishing and social engineering awareness</p>
+
+                </div>
+
+                <span class="mission-xp">100 XP</span>
+
+                <span class="completed">
+
+                    <i data-lucide="check-circle"></i>
+
+                    COMPLETED
+
+                </span>
+
+            </div>
+
+            <div class="mission-result">
+
+                <div class="mission-icon">
+
+                    <i data-lucide="bug"></i>
+
+                </div>
+
+                <div class="mission-info">
+
+                    <h3>The Infected System</h3>
+
+                    <p>Malware identification and containment</p>
+
+                </div>
+
+                <span class="mission-xp">200 XP</span>
+
+                <span class="completed">
+
+                    <i data-lucide="check-circle"></i>
+
+                    COMPLETED
+
+                </span>
+
+            </div>
+
+            <div class="mission-result">
+
+                <div class="mission-icon">
+
+                    <i data-lucide="lock-keyhole"></i>
+
+                </div>
+
+                <div class="mission-info">
+
+                    <h3>The Final Breach</h3>
+
+                    <p>Ransomware response and safe recovery</p>
+
+                </div>
+
+                <span class="mission-xp">300 XP</span>
+
+                <span class="completed">
+
+                    <i data-lucide="check-circle"></i>
+
+                    COMPLETED
+
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- Digital Safety Assessment -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+
+                <i data-lucide="shield-check"></i>
+
+                <div>
+
+                    <p class="eyebrow">MODULE 02 / PROTECT</p>
+
+                    <h2>Personal Digital Safety</h2>
+
+                </div>
+
+            </div>
+
+            {% if assessment %}
+
+                <div class="assessment-overview">
+
+                    <div class="score-ring"
+                         data-score="{{ assessment.score }}">
+
+                        <div class="score-inner">
+
+                            <strong>{{ assessment.score }}%</strong>
+
+                            <small>SAFETY SCORE</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="assessment-info">
+
+                        <p class="eyebrow">
+
+                            LATEST SECURITY ASSESSMENT
+
+                        </p>
+
+                        <h2>{{ assessment.security_level }}</h2>
+
+                        <p>
+
+                            Your score is based on six
+                            self-reported digital security habits.
+
+                        </p>
+
+                        <small>
+
+                            Assessed on:
+                            {{ assessment.created_at|date:"d M Y, H:i" }}
+
+                        </small>
+
+                        <a href="{% url 'protect' %}"
+                           class="text-link">
+
+                            RETAKE ASSESSMENT →
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Security Recommendations -->
+
+                <div class="recommendations">
+
+                    <h3>Personalized Recommendations</h3>
+
+                    {% for recommendation in recommendations %}
+
+                        <article class="recommendation">
+
+                            <i data-lucide="shield-alert"></i>
+
+                            <div>
+
+                                <h4>{{ recommendation.title }}</h4>
+
+                                <p>{{ recommendation.advice }}</p>
+
+                            </div>
+
+                        </article>
+
+                    {% empty %}
+
+                        <article class="recommendation positive">
+
+                            <i data-lucide="shield-check"></i>
+
+                            <div>
+
+                                <h4>All six safety practices reported</h4>
+
+                                <p>
+
+                                    Continue maintaining these habits
+                                    and regularly review your digital security.
+
+                                </p>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-assessment">
+
+                    <i data-lucide="clipboard-list"></i>
+
+                    <h3>Assessment Not Completed</h3>
+
+                    <p>
+
+                        Complete your digital safety assessment
+                        to receive your personal security score
+                        and recommendations.
+
+                    </p>
+
+                    <a href="{% url 'protect' %}"
+                       class="primary-button">
+
+                        TAKE SAFETY ASSESSMENT
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Emergency Response -->
+
+        <section class="panel response-panel">
+
+            <div class="section-heading">
+
+                <i data-lucide="siren"></i>
+
+                <div>
+
+                    <p class="eyebrow">MODULE 03 / RESPOND</p>
+
+                    <h2>Stay Prepared</h2>
+
+                </div>
+
+            </div>
+
+            <p>
+
+                Access our Cyber First Aid Center whenever
+                you encounter a suspicious message, financial
+                fraud, hacked account or other cyber incident.
+
+            </p>
+
+            <a href="{% url 'respond' %}" class="response-link">
+
+                OPEN CYBER FIRST AID CENTER
+
+                <i data-lucide="arrow-up-right"></i>
+
+            </a>
+
+        </section>
+
+        <!-- Report Disclaimer -->
+
+        <section class="disclaimer">
+
+            <i data-lucide="info"></i>
+
+            <p>
+
+                This report summarizes educational training
+                and self-reported digital safety habits.
+                It is not a professional cybersecurity
+                certification, device security audit or
+                guarantee of protection against cyber threats.
+
+            </p>
+
+        </section>
+
+        <!-- Report Actions -->
+
+        <div class="report-actions">
+
+            <button type="button"
+                    id="print-report"
+                    class="primary-button">
+
+                <i data-lucide="printer"></i>
+
+                PRINT / SAVE AS PDF
+
+            </button>
+
+            <a href="{% url 'dashboard' %}"
+               class="secondary-button">
+
+                <i data-lucide="layout-dashboard"></i>
+
+                RETURN TO DASHBOARD
+
+            </a>
+
+        </div>
+
+        <footer>
+
+            NEXUS CYBER DEFENSE NETWORK
+
+            <span>THE LAST SIGNAL // V2.0</span>
+
+        </footer>
+
+    </main>
+
+    <script src="{% static 'js/report.js' %}" defer></script>
+
+</body>
+
+</html>

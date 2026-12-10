@@ -1,0 +1,504 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>The Infected System | The Last Signal</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/mission.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="mission-background mission-two-bg"></div>
+
+    <header class="navigation">
+
+        <a href="{% url 'dashboard' %}">
+            ← MISSION CONTROL
+        </a>
+
+        <span>AGENT {{ user.username|upper }}</span>
+
+    </header>
+
+    <main class="mission-container">
+
+        <p class="eyebrow">
+            NEXUS CYBER DEFENSE / MISSION 02
+        </p>
+
+        <h1>THE INFECTED SYSTEM</h1>
+
+        <p class="description">
+
+            A NEXUS employee downloaded an application
+            from an untrusted website. The workstation is
+            now behaving abnormally.
+
+            Investigate the system and prevent further damage.
+
+        </p>
+
+        {% if progress.mission2_completed %}
+
+        <section class="terminal">
+
+            <div class="terminal-header">
+                THREAT CONTAINMENT SUCCESSFUL
+            </div>
+
+            <div class="terminal-body">
+
+                <h2 class="success">
+                    MISSION COMPLETED
+                </h2>
+
+                <p class="reward">+200 XP</p>
+
+                <h3>What did you learn?</h3>
+
+                <p>
+
+                    Malware is malicious software designed
+                    to damage devices, steal information
+                    or gain unauthorized access.
+
+                    Unexpected pop-ups, unfamiliar applications
+                    and unusual system activity can indicate
+                    a possible malware infection.
+
+                </p>
+
+                <div class="security-guide">
+
+                    <h3>LAPTOP RECOVERY PROTOCOL</h3>
+
+                    <ol>
+
+                        <li>
+                            Disconnect Wi-Fi and Ethernet
+                            to limit further communication.
+                        </li>
+
+                        <li>
+                            Avoid entering passwords or
+                            accessing banking services.
+                        </li>
+
+                        <li>
+                            For a workplace device,
+                            immediately inform the IT
+                            or cybersecurity team.
+                        </li>
+
+                        <li>
+                            For a personal Windows device,
+                            open Windows Security and select
+                            Virus & Threat Protection.
+                        </li>
+
+                        <li>
+                            Open Scan Options and perform
+                            a Full Scan or Microsoft Defender
+                            Offline Scan if appropriate.
+                        </li>
+
+                        <li>
+                            Follow trusted security software
+                            recommendations to quarantine
+                            or remove detected threats.
+                        </li>
+
+                        <li>
+                            Update your operating system
+                            and security software.
+                        </li>
+
+                        <li>
+                            Change potentially compromised
+                            passwords from a separate,
+                            trusted device.
+                        </li>
+
+                        <li>
+                            Seek professional assistance
+                            if the infection persists.
+                            Restore from a verified clean
+                            backup if necessary.
+                        </li>
+
+                    </ol>
+
+                </div>
+
+                <div class="security-guide">
+
+                    <h3>ANDROID PHONE RECOVERY PROTOCOL</h3>
+
+                    <ol>
+
+                        <li>
+                            Disconnect mobile data and Wi-Fi
+                            if malicious activity is suspected.
+                        </li>
+
+                        <li>
+                            Review recently installed applications.
+                        </li>
+
+                        <li>
+                            Remove suspicious applications
+                            when it is safe to do so.
+                        </li>
+
+                        <li>
+                            Use Google Play Protect to scan
+                            installed applications.
+                        </li>
+
+                        <li>
+                            Review unnecessary application
+                            permissions and install security updates.
+                        </li>
+
+                        <li>
+                            If the problem continues, seek
+                            professional support and consider
+                            a factory reset after safely
+                            backing up essential data.
+                        </li>
+
+                    </ol>
+
+                </div>
+
+                <p class="simulation-note">
+
+                    These are general recovery guidelines.
+                    This platform does not scan or remove
+                    actual malware.
+
+                </p>
+
+                <br>
+
+                <a href="{% url 'dashboard' %}"
+                   class="submit-button">
+
+                    CONTINUE TO NEXT MISSION →
+
+                </a>
+
+            </div>
+
+        </section>
+
+        {% else %}
+
+        <section class="terminal">
+
+            <div class="terminal-header">
+
+                SYSTEM DIAGNOSTICS // WORKSTATION 07
+
+                <span class="threat-label">
+                    HIGH RISK
+                </span>
+
+            </div>
+
+            <div class="terminal-body">
+
+                <div class="diagnostic-header">
+
+                    <div>
+
+                        <p class="simulation-note">
+                            NEXUS WORKSTATION STATUS
+                        </p>
+
+                        <h2 class="critical-status">
+                            POSSIBLE INFECTION
+                        </h2>
+
+                    </div>
+
+                    <span class="infection-indicator"></span>
+
+                </div>
+
+                <div class="diagnostic-grid">
+
+                    <div class="diagnostic-card">
+
+                        <small>CPU USAGE</small>
+
+                        <strong class="critical-status">
+                            96%
+                        </strong>
+
+                        <div class="diagnostic-track">
+
+                            <div class="diagnostic-fill"
+                                 style="width: 96%;"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="diagnostic-card">
+
+                        <small>MEMORY USAGE</small>
+
+                        <strong class="critical-status">
+                            89%
+                        </strong>
+
+                        <div class="diagnostic-track">
+
+                            <div class="diagnostic-fill"
+                                 style="width: 89%;"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="diagnostic-card">
+
+                        <small>UNKNOWN PROCESSES</small>
+
+                        <strong>04</strong>
+
+                    </div>
+
+                    <div class="diagnostic-card">
+
+                        <small>NETWORK STATUS</small>
+
+                        <strong class="critical-status">
+                            SUSPICIOUS
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="system-alert">
+
+                    WARNING: Unrecognized software and
+                    unusual outbound network activity detected.
+
+                </div>
+
+                <p class="simulation-note">
+
+                    Simulated diagnostic data for
+                    cybersecurity training.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="terminal investigation-panel">
+
+            <div class="terminal-header">
+                DIGITAL FORENSICS // INVESTIGATE EVIDENCE
+            </div>
+
+            <div class="terminal-body">
+
+                <details class="evidence-card">
+
+                    <summary>
+                        01 — Application History
+                    </summary>
+
+                    <p>
+
+                        Application: FreeSystemBooster.exe
+
+                        <br><br>
+
+                        Source: Unverified third-party website.
+
+                        <br><br>
+
+                        The employee installed the application
+                        shortly before the abnormal activity began.
+
+                    </p>
+
+                </details>
+
+                <details class="evidence-card">
+
+                    <summary>
+                        02 — Process Monitor
+                    </summary>
+
+                    <p>
+
+                        Several unfamiliar background processes
+                        are consuming unusually high system resources.
+
+                        <br><br>
+
+                        This may indicate unwanted or malicious
+                        software, although further investigation
+                        is required.
+
+                    </p>
+
+                </details>
+
+                <details class="evidence-card">
+
+                    <summary>
+                        03 — Network Activity
+                    </summary>
+
+                    <p>
+
+                        The workstation is communicating with
+                        an unfamiliar external destination.
+
+                        <br><br>
+
+                        Disconnecting the device can help
+                        limit further communication.
+
+                    </p>
+
+                </details>
+
+                <details class="evidence-card">
+
+                    <summary>
+                        04 — User Activity
+                    </summary>
+
+                    <p>
+
+                        The employee reports unwanted advertisements,
+                        browser redirects and unexpected applications.
+
+                        <br><br>
+
+                        These are possible warning signs of
+                        malware or unwanted software.
+
+                    </p>
+
+                </details>
+
+            </div>
+
+        </section>
+
+        <section class="terminal investigation-panel">
+
+            <div class="terminal-header">
+                INCIDENT RESPONSE // SELECT ACTION
+            </div>
+
+            <div class="terminal-body">
+
+                <h3>
+
+                    Agent, what is the safest immediate response?
+
+                </h3>
+
+                <form method="POST" class="response-form">
+
+                    {% csrf_token %}
+
+                    <label class="response-option">
+
+                        <input type="radio"
+                               name="answer"
+                               value="IGNORE"
+                               required>
+
+                        Ignore the warnings and continue
+                        using the workstation.
+
+                    </label>
+
+                    <label class="response-option">
+
+                        <input type="radio"
+                               name="answer"
+                               value="DOWNLOAD">
+
+                        Download an antivirus application
+                        from an unknown pop-up advertisement.
+
+                    </label>
+
+                    <label class="response-option">
+
+                        <input type="radio"
+                               name="answer"
+                               value="ISOLATE">
+
+                        Disconnect the workstation from
+                        the network and inform the IT team
+                        for trusted security investigation.
+
+                    </label>
+
+                    <label class="response-option">
+
+                        <input type="radio"
+                               name="answer"
+                               value="DISABLE">
+
+                        Disable antivirus and firewall
+                        protection to improve performance.
+
+                    </label>
+
+                    {% if error %}
+
+                        <p class="error">
+                            {{ error }}
+                        </p>
+
+                    {% endif %}
+
+                    <button type="submit"
+                            class="submit-button">
+
+                        EXECUTE CONTAINMENT →
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+</body>
+
+</html>

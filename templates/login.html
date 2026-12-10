@@ -1,0 +1,162 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agent Access | NEXUS</title>
+
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="auth-background"></div>
+
+    <nav class="auth-nav">
+
+        <a href="{% url 'home' %}" class="brand">
+            ◈ NEXUS<span>.</span>
+        </a>
+
+        <div class="connection">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+
+    </nav>
+
+    <main class="auth-container">
+
+        <section class="visual-panel">
+
+            <div class="visual-content">
+
+                <div class="scanner">
+
+                    <div class="scanner-ring ring-one"></div>
+                    <div class="scanner-ring ring-two"></div>
+                    <div class="scanner-ring ring-three"></div>
+
+                    <div class="scanner-line"></div>
+
+                    <div class="scanner-symbol">◈</div>
+
+                </div>
+
+                <p class="tag">NEXUS INTELLIGENCE NETWORK</p>
+
+                <h1>IDENTITY<br>VERIFICATION<span>.</span></h1>
+
+                <p class="visual-description">
+                    Your identity is the key to unlocking
+                    the truth behind the last signal.
+                </p>
+
+                <div class="security-label">
+                    CLEARANCE REQUIRED // LEVEL 05
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="form-panel">
+
+            <div class="form-box">
+
+                <p class="tag">01 // AUTHENTICATION</p>
+
+                <h2>AGENT ACCESS<span>.</span></h2>
+
+                <p class="subtitle">
+                    Enter your credentials, investigator.
+                </p>
+
+                {% if form.errors %}
+
+                    <div class="error-message">
+                        ACCESS DENIED: Invalid credentials.
+                    </div>
+
+                {% endif %}
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="input-group">
+
+                        <label for="username">AGENT ID</label>
+
+                        <input
+                            type="text"
+                            name="username"
+                            id="username"
+                            placeholder="Enter your agent ID"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="password">ACCESS KEY</label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            placeholder="Enter your access key"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+                    <input type="hidden" name="next" value="{{ next }}">
+
+                    <button type="submit" class="auth-button">
+                        AUTHENTICATE
+                        <span>↗</span>
+                    </button>
+
+                </form>
+
+                <div class="auth-switch">
+
+                    New investigator?
+
+                    <a href="{% url 'register' %}">
+                        REQUEST CLEARANCE
+                    </a>
+
+                </div>
+
+                <a href="{% url 'home' %}" class="back-link">
+                    ← RETURN TO BASE
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="auth-footer">
+
+        <span>NEXUS INTELLIGENCE NETWORK</span>
+
+        <span>IDENTITY PROTOCOL // NX-0705</span>
+
+    </footer>
+
+</body>
+</html>

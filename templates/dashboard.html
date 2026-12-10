@@ -1,0 +1,760 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mission Control | The Last Signal</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/dashboard.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+            defer></script>
+
+</head>
+
+<body>
+
+    <div class="world"></div>
+    <div class="atmosphere"></div>
+
+    <!-- Navigation -->
+
+    <header class="navigation">
+
+        <a href="{% url 'home' %}" class="logo">
+
+            <i data-lucide="audio-lines"></i>
+
+            <span>THE LAST<br>SIGNAL</span>
+
+        </a>
+
+        <nav>
+
+            <a href="{% url 'home' %}">BASE</a>
+
+            <a href="#campaign-training" class="active">
+                TRAIN
+            </a>
+
+            <a href="{% url 'protect' %}">
+                PROTECT
+            </a>
+
+            <a href="{% url 'respond' %}"
+               class="emergency-nav">
+                RESPOND
+            </a>
+
+            <a href="#rankings">
+                RANKINGS
+            </a>
+
+        </nav>
+
+        <div class="profile">
+
+            <div class="avatar">
+                {{ user.username|first|upper }}
+            </div>
+
+            <div>
+
+                <strong>
+                    {{ user.username|upper }}
+                </strong>
+
+                <small>{{ progress.rank }}</small>
+
+            </div>
+
+            <form method="POST" action="{% url 'logout' %}">
+
+                {% csrf_token %}
+
+                <button class="logout"
+                        type="submit"
+                        aria-label="Logout">
+
+                    <i data-lucide="log-out"></i>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+    <main class="campaign"
+          id="campaign"
+          data-completed="{{ progress.completed_missions }}">
+
+        <!-- Introduction -->
+
+        <section class="intro">
+
+            <div>
+
+                <p class="eyebrow">
+                    NEXUS CYBER DEFENSE NETWORK
+                </p>
+
+                <h1>
+                    THE LAST<br><span>SIGNAL.</span>
+                </h1>
+
+                <p class="subtitle">
+
+                    Train. Protect. Respond.<br>
+
+                    Interactive Cyber Defense &
+                    Digital Safety Platform.
+
+                </p>
+
+            </div>
+
+            <div class="operation-status">
+
+                <span class="status-dot"></span>
+
+                {% if progress.completed_missions == 3 %}
+
+                    TRAINING COMPLETED
+
+                {% else %}
+
+                    TRAINING ACTIVE
+
+                {% endif %}
+
+                <small>NX — 0705 / CYBER DEFENSE</small>
+
+            </div>
+
+        </section>
+
+        <!-- Three Main Modules -->
+
+        <section class="defense-modules">
+
+            <!-- TRAIN -->
+
+            <a href="#campaign-training"
+               class="defense-card train-card">
+
+                <div class="module-icon">
+
+                    <i data-lucide="crosshair"></i>
+
+                </div>
+
+                <div class="module-content">
+
+                    <small>MODULE 01</small>
+
+                    <h2>TRAIN</h2>
+
+                    <p>
+                        Interactive cybersecurity simulations
+                    </p>
+
+                </div>
+
+                <i data-lucide="arrow-up-right"
+                   class="module-arrow"></i>
+
+            </a>
+
+            <!-- PROTECT -->
+
+            <a href="{% url 'protect' %}"
+               class="defense-card protect-card">
+
+                <div class="module-icon">
+
+                    <i data-lucide="shield-check"></i>
+
+                </div>
+
+                <div class="module-content">
+
+                    <small>MODULE 02</small>
+
+                    <h2>PROTECT</h2>
+
+                    <p>
+                        Personal digital safety assessment
+                    </p>
+
+                </div>
+
+                <i data-lucide="arrow-up-right"
+                   class="module-arrow"></i>
+
+            </a>
+
+            <!-- RESPOND -->
+
+            <a href="{% url 'respond' %}"
+               class="defense-card respond-card">
+
+                <div class="module-icon">
+
+                    <i data-lucide="siren"></i>
+
+                </div>
+
+                <div class="module-content">
+
+                    <small>MODULE 03</small>
+
+                    <h2>RESPOND</h2>
+
+                    <p>
+                        Emergency cyber incident assistance
+                    </p>
+
+                </div>
+
+                <i data-lucide="arrow-up-right"
+                   class="module-arrow"></i>
+
+            </a>
+
+        </section>
+
+        <!-- Training Missions -->
+
+        <section class="campaign-console"
+                 id="campaign-training">
+
+            <div class="selection-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        TRAIN / CYBER DEFENSE SIMULATIONS
+                    </p>
+
+                    <h2>Select your training mission</h2>
+
+                </div>
+
+                <span id="selection-counter">
+                    01 / 03
+                </span>
+
+            </div>
+
+            <div class="mission-grid">
+
+                <!-- Mission 01 -->
+
+                <button type="button"
+                        class="mission selected"
+                        data-mission="0"
+                        aria-pressed="true">
+
+                    <div class="art art-one"></div>
+
+                    <span class="number">01</span>
+
+                    <div class="mission-title">
+
+                        <small>
+
+                            {% if progress.mission1_completed %}
+
+                                COMPLETED
+
+                            {% else %}
+
+                                AVAILABLE
+
+                            {% endif %}
+
+                        </small>
+
+                        <h3>
+                            The Phishing<br>Trap
+                        </h3>
+
+                    </div>
+
+                </button>
+
+                <!-- Mission 02 -->
+
+                <button type="button"
+                        class="mission"
+                        data-mission="1"
+                        aria-pressed="false">
+
+                    <div class="art art-two"></div>
+
+                    <span class="number">02</span>
+
+                    {% if not progress.mission1_completed %}
+
+                        <i class="lock"
+                           data-lucide="lock"></i>
+
+                    {% endif %}
+
+                    <div class="mission-title">
+
+                        <small>
+
+                            {% if progress.mission2_completed %}
+
+                                COMPLETED
+
+                            {% elif progress.mission1_completed %}
+
+                                AVAILABLE
+
+                            {% else %}
+
+                                LOCKED
+
+                            {% endif %}
+
+                        </small>
+
+                        <h3>
+                            The Infected<br>System
+                        </h3>
+
+                    </div>
+
+                </button>
+
+                <!-- Mission 03 -->
+
+                <button type="button"
+                        class="mission"
+                        data-mission="2"
+                        aria-pressed="false">
+
+                    <div class="art art-three"></div>
+
+                    <span class="number">03</span>
+
+                    {% if not progress.mission2_completed %}
+
+                        <i class="lock"
+                           data-lucide="lock"></i>
+
+                    {% endif %}
+
+                    <div class="mission-title">
+
+                        <small>
+
+                            {% if progress.mission3_completed %}
+
+                                COMPLETED
+
+                            {% elif progress.mission2_completed %}
+
+                                AVAILABLE
+
+                            {% else %}
+
+                                LOCKED
+
+                            {% endif %}
+
+                        </small>
+
+                        <h3>
+                            The Final<br>Breach
+                        </h3>
+
+                    </div>
+
+                </button>
+
+            </div>
+
+            <!-- Mission Briefing -->
+
+            <section class="briefing" id="briefing">
+
+                <div class="briefing-description">
+
+                    <p class="eyebrow">
+                        MISSION BRIEFING
+                    </p>
+
+                    <h2 id="mission-name">
+                        The Phishing Trap
+                    </h2>
+
+                    <p id="mission-description">
+
+                        Investigate a suspicious banking email,
+                        identify phishing indicators and
+                        prevent credential theft.
+
+                    </p>
+
+                </div>
+
+                <div class="objectives">
+
+                    <p class="eyebrow">
+                        OBJECTIVES
+                    </p>
+
+                    <ul id="objective-list">
+
+                        <li>
+                            Inspect the suspicious sender
+                        </li>
+
+                        <li>
+                            Identify social engineering techniques
+                        </li>
+
+                        <li>
+                            Execute a safe response
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <div class="briefing-footer">
+
+                    <div class="reward">
+
+                        <i data-lucide="award"></i>
+
+                        <span id="mission-xp">
+                            100 XP
+                        </span>
+
+                    </div>
+
+                    <div class="difficulty">
+
+                        DIFFICULTY
+
+                        <strong id="mission-difficulty">
+                            EASY
+                        </strong>
+
+                    </div>
+
+                    <button type="button"
+                            id="launch-button"
+                            class="launch">
+
+                        <span id="launch-text">
+                            START MISSION
+                        </span>
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+                <p id="mission-feedback"
+                   role="status"></p>
+
+            </section>
+
+        </section>
+
+        <!-- Dynamic Player Progress -->
+
+        <section class="progress-strip">
+
+            <div>
+
+                <small>EXPERIENCE</small>
+
+                <strong>
+
+                    {{ progress.xp }}
+
+                    <span>XP</span>
+
+                </strong>
+
+            </div>
+
+            <div>
+
+                <small>MISSIONS</small>
+
+                <strong>
+                    {{ progress.completed_missions }} / 3
+                </strong>
+
+            </div>
+
+            <div>
+
+                <small>AGENT RANK</small>
+
+                <strong>
+                    {{ progress.rank }}
+                </strong>
+
+            </div>
+
+            <div class="progress">
+
+                <small>
+
+                    TRAINING PROGRESS —
+
+                    {{ progress.progress_percentage }}%
+
+                </small>
+
+                <div class="track"
+                     role="progressbar"
+                     aria-label="Training progress"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="{{ progress.progress_percentage }}">
+
+                    <div class="track-fill"
+                         data-progress="{{ progress.progress_percentage }}">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Training Report and Rankings -->
+
+        <section class="extra">
+
+            <article id="archives">
+
+                <i data-lucide="shield-check"></i>
+
+                <h2>Cyber Readiness Report</h2>
+
+                {% if progress.completed_missions == 3 %}
+
+                    <p>
+
+                        All three cybersecurity training
+                        missions have been completed.
+
+                        Access your final training results.
+
+                    </p>
+
+                    <a href="{% url 'victory' %}"
+                       style="color: #d9ab65; display: inline-block; margin-top: 15px;">
+
+                        VIEW TRAINING RESULTS →
+
+                    </a>
+
+                {% else %}
+
+                    <p>
+
+                        Complete all three cybersecurity
+                        missions to unlock your final
+                        training report.
+
+                    </p>
+
+                {% endif %}
+
+            </article>
+
+            <!-- Leaderboard -->
+
+            <article id="rankings"
+                     class="leaderboard-panel">
+
+                <div class="leaderboard-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            NEXUS GLOBAL NETWORK
+                        </p>
+
+                        <h2>Agent Rankings</h2>
+
+                    </div>
+
+                    <i data-lucide="trophy"></i>
+
+                </div>
+
+                <p class="leaderboard-subtitle">
+
+                    Top 10 agents across the
+                    cyber defense network.
+
+                </p>
+
+                <div class="leaderboard-table-wrapper">
+
+                    <table class="leaderboard-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>POS</th>
+                                <th>AGENT</th>
+                                <th>RANK</th>
+                                <th>MISSIONS</th>
+                                <th>XP</th>
+                                <th>TIME</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for player in leaderboard %}
+
+                            <tr class="{% if player.user == user %}current-agent{% endif %}">
+
+                                <td>
+
+                                    <span class="position position-{{ forloop.counter }}">
+
+                                        {{ forloop.counter|stringformat:"02d" }}
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <div class="leaderboard-agent">
+
+                                        <div class="agent-avatar">
+
+                                            {{ player.user.username|first|upper }}
+
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+
+                                                {{ player.user.username|upper }}
+
+                                            </strong>
+
+                                            {% if player.user == user %}
+
+                                                <small>YOU</small>
+
+                                            {% endif %}
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    {{ player.rank }}
+                                </td>
+
+                                <td>
+                                    {{ player.completed_missions }}/3
+                                </td>
+
+                                <td class="xp-value">
+
+                                    {{ player.xp }}
+
+                                </td>
+
+                                <td>
+
+                                    {% if player.completed_at %}
+
+                                        {{ player.completion_time }}
+
+                                    {% else %}
+
+                                        IN PROGRESS
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td colspan="6">
+
+                                    No agents registered yet.
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="leaderboard-footer">
+
+                    <span class="status-dot"></span>
+
+                    LIVE DATABASE RANKINGS
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <footer>
+
+            NEXUS / CYBER DEFENSE NETWORK
+
+            <span id="clock"></span>
+
+        </footer>
+
+    </main>
+
+    <script src="{% static 'js/dashboard.js' %}"
+            defer></script>
+
+</body>
+
+</html>

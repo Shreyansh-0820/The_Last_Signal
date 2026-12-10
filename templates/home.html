@@ -1,0 +1,821 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050b14">
+
+    <title>THE LAST SIGNAL | Cyber Defense Platform</title>
+
+    <meta name="description"
+          content="An interactive cyber defense and digital safety platform. Train, protect and respond to real-world cyber threats.">
+
+    <!-- CSS Files -->
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/experience.css' %}">
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Three.js -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+    <!-- GSAP -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+
+    <!-- Lucide Icons -->
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- Cinematic Boot Screen -->
+
+    <div id="boot-screen" hidden>
+
+        <div class="boot-content">
+
+            <div class="boot-logo">◈</div>
+
+            <h2>NEXUS CYBER DEFENSE</h2>
+
+            <p>INITIALIZING DIGITAL DEFENSE NETWORK</p>
+
+            <div class="boot-terminal">
+
+                <p>[OK] INITIALIZING SYSTEM</p>
+
+                <p>[OK] LOADING TRAINING SIMULATIONS</p>
+
+                <p>[OK] LOADING SECURITY PROTOCOLS</p>
+
+                <p>[...] ACTIVATING RESPONSE NETWORK</p>
+
+            </div>
+
+            <div class="boot-progress">
+
+                <div id="boot-progress-bar"></div>
+
+            </div>
+
+            <div id="boot-percentage">0%</div>
+
+            <p id="boot-status">INITIALIZING...</p>
+
+        </div>
+
+    </div>
+
+    <!-- Background Effects -->
+
+    <div class="grid-background"></div>
+
+    <div class="scanlines"></div>
+
+    <div class="ambient-glow"></div>
+
+    <div id="mouse-glow" aria-hidden="true"></div>
+
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+
+        <a href="{% url 'home' %}" class="logo">
+
+            <span class="logo-icon">◈</span>
+
+            NEXUS<span class="accent">.</span>
+
+        </a>
+
+        <div class="nav-links">
+
+            <a href="#home">HOME</a>
+
+            <a href="#operation">MODULES</a>
+
+            <a href="{% url 'dashboard' %}">TRAIN</a>
+
+            <a href="{% url 'protect' %}">PROTECT</a>
+
+            <a href="{% url 'respond' %}" class="emergency-link">
+                RESPOND
+            </a>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'dashboard' %}">
+                    DASHBOARD
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">
+                    LOGIN
+                </a>
+
+                <a href="{% url 'register' %}" class="register-link">
+                    REGISTER
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <div class="system-status">
+
+            <span class="status-dot"></span>
+
+            SYSTEM ONLINE
+
+        </div>
+
+    </nav>
+
+    <!-- Main Hero Section -->
+
+    <main class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="classified">
+
+                ◈ INTERACTIVE CYBER DEFENSE PLATFORM
+
+            </div>
+
+            <p class="eyebrow">
+
+                NEXUS CYBER DEFENSE NETWORK PRESENTS
+
+            </p>
+
+            <h1 class="glitch" data-text="THE LAST">
+
+                THE LAST
+
+            </h1>
+
+            <h1 class="signal">
+
+                SIGNAL<span class="accent">.</span>
+
+            </h1>
+
+            <div class="hero-line"></div>
+
+            <h2>TRAIN. PROTECT. RESPOND.</h2>
+
+            <p class="description">
+
+                Experience realistic cyber threats through interactive
+                simulations, evaluate your digital security habits
+                and receive immediate guidance during cyber incidents.
+
+                Your digital safety starts here.
+
+            </p>
+
+            <!-- Animated Terminal -->
+
+            <div class="terminal">
+
+                <span class="accent">root@nexus:~$</span>
+
+                <span id="typing-text"></span>
+
+                <span class="cursor">█</span>
+
+            </div>
+
+            <!-- Main Action Buttons -->
+
+            <div class="hero-actions">
+
+                <a href="{% url 'dashboard' %}"
+                   class="enter-button magnetic-button">
+
+                    {% if user.is_authenticated %}
+
+                        MISSION CONTROL
+
+                    {% else %}
+
+                        ENTER PLATFORM
+
+                    {% endif %}
+
+                    <span>↗</span>
+
+                </a>
+
+                <a href="{% url 'respond' %}"
+                   class="first-aid-button">
+
+                    <i data-lucide="siren"></i>
+
+                    CYBER FIRST AID
+
+                </a>
+
+            </div>
+
+            <p class="warning">
+
+                ◈ LEARN TODAY. STAY PROTECTED TOMORROW.
+
+            </p>
+
+        </div>
+
+        <!-- Holographic Signal Orb -->
+
+        <div class="radar-container" aria-hidden="true">
+
+            <div id="signal-orb" hidden></div>
+
+            <!-- Original Radar / Fallback -->
+
+            <div class="radar" id="radar-fallback">
+
+                <div class="radar-ring ring-1"></div>
+
+                <div class="radar-ring ring-2"></div>
+
+                <div class="radar-ring ring-3"></div>
+
+                <div class="radar-cross horizontal"></div>
+
+                <div class="radar-cross vertical"></div>
+
+                <div class="radar-sweep"></div>
+
+                <div class="radar-point point-1"></div>
+
+                <div class="radar-point point-2"></div>
+
+                <div class="radar-point point-3"></div>
+
+                <div class="radar-center"></div>
+
+            </div>
+
+            <p class="radar-label">
+
+                CYBER DEFENSE NETWORK ACTIVE
+
+            </p>
+
+            <p class="coordinates">
+
+                NEXUS // DIGITAL SAFETY SYSTEM
+
+            </p>
+
+            <!-- Signal Strength -->
+
+            <div class="signal-strength">
+
+                <span>NETWORK VISUALIZATION // SIMULATED</span>
+
+                <div class="signal-bars">
+
+                    <span></span>
+
+                    <span></span>
+
+                    <span></span>
+
+                    <span></span>
+
+                    <span></span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Platform Statistics -->
+
+    <section class="stats" id="system">
+
+        <div class="stat">
+
+            <h3>03</h3>
+
+            <p>TRAINING SIMULATIONS</p>
+
+        </div>
+
+        <div class="stat">
+
+            <h3>06</h3>
+
+            <p>SECURITY ASSESSMENT CHECKS</p>
+
+        </div>
+
+        <div class="stat">
+
+            <h3>06</h3>
+
+            <p>INCIDENT RESPONSE GUIDES</p>
+
+        </div>
+
+        <div class="stat">
+
+            <h3>600</h3>
+
+            <p>TRAINING XP AVAILABLE</p>
+
+        </div>
+
+    </section>
+
+    <!-- Main Platform Modules -->
+
+    <section class="operation" id="operation">
+
+        <p class="eyebrow accent">
+
+            THREE MODULES. ONE MISSION.
+
+        </p>
+
+        <h2>YOUR DIGITAL DEFENSE SYSTEM</h2>
+
+        <p>
+
+            Develop cybersecurity awareness, strengthen your
+            digital protection and learn how to respond
+            when a cyber incident occurs.
+
+        </p>
+
+        <div class="mission-preview">
+
+            <!-- Module 01: TRAIN -->
+
+            <article class="mission-card tilt-card home-train">
+
+                <div class="mission-icon">
+
+                    <i data-lucide="crosshair"></i>
+
+                </div>
+
+                <span>MODULE // 01</span>
+
+                <h3>TRAIN</h3>
+
+                <p>
+
+                    Investigate realistic phishing, malware and
+                    ransomware incidents through interactive
+                    cybersecurity simulations.
+
+                </p>
+
+                <small>03 SIMULATIONS · 600 XP</small>
+
+                <a href="{% url 'dashboard' %}"
+                   class="module-launch">
+
+                    START TRAINING
+
+                    <i data-lucide="arrow-up-right"></i>
+
+                </a>
+
+            </article>
+
+            <!-- Module 02: PROTECT -->
+
+            <article class="mission-card tilt-card home-protect">
+
+                <div class="mission-icon">
+
+                    <i data-lucide="shield-check"></i>
+
+                </div>
+
+                <span>MODULE // 02</span>
+
+                <h3>PROTECT</h3>
+
+                <p>
+
+                    Evaluate your digital security habits,
+                    calculate your personal safety score and
+                    receive personalized recommendations.
+
+                </p>
+
+                <small>06 CHECKS · PERSONAL SAFETY SCORE</small>
+
+                <a href="{% url 'protect' %}"
+                   class="module-launch">
+
+                    CHECK MY SECURITY
+
+                    <i data-lucide="arrow-up-right"></i>
+
+                </a>
+
+            </article>
+
+            <!-- Module 03: RESPOND -->
+
+            <article class="mission-card tilt-card home-respond">
+
+                <div class="mission-icon">
+
+                    <i data-lucide="siren"></i>
+
+                </div>
+
+                <span>MODULE // 03</span>
+
+                <h3>RESPOND</h3>
+
+                <p>
+
+                    Access step-by-step emergency guidance
+                    for financial fraud, hacked accounts,
+                    malware and other cyber incidents.
+
+                </p>
+
+                <small>06 INCIDENTS · NO LOGIN REQUIRED</small>
+
+                <a href="{% url 'respond' %}"
+                   class="module-launch">
+
+                    GET CYBER FIRST AID
+
+                    <i data-lucide="arrow-up-right"></i>
+
+                </a>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- Real-World Problem and Solution -->
+
+    <section class="impact-section">
+
+        <p class="eyebrow accent">
+
+            BEYOND SIMULATION
+
+        </p>
+
+        <h2>WHY THE LAST SIGNAL?</h2>
+
+        <p class="impact-description">
+
+            Cybersecurity awareness is essential, but knowing
+            what to do during a real cyber incident can be
+            equally important.
+
+            The Last Signal connects learning, prevention
+            and incident response in one interactive platform.
+
+        </p>
+
+        <div class="impact-grid">
+
+            <article class="impact-card">
+
+                <i data-lucide="triangle-alert"></i>
+
+                <h3>THE PROBLEM</h3>
+
+                <p>
+
+                    Many internet users struggle to identify
+                    phishing messages, digital scams and
+                    suspicious online activity.
+
+                </p>
+
+            </article>
+
+            <article class="impact-card">
+
+                <i data-lucide="brain-circuit"></i>
+
+                <h3>OUR APPROACH</h3>
+
+                <p>
+
+                    Replace passive cybersecurity learning
+                    with interactive investigations, practical
+                    decisions and personalized recommendations.
+
+                </p>
+
+            </article>
+
+            <article class="impact-card">
+
+                <i data-lucide="shield-check"></i>
+
+                <h3>EXPECTED IMPACT</h3>
+
+                <p>
+
+                    Help users recognize cyber threats,
+                    adopt safer digital habits and make
+                    informed decisions during cyber incidents.
+
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- Training Mission Preview -->
+
+    <section class="operation training-preview">
+
+        <p class="eyebrow accent">
+
+            NEXUS TRAINING PROGRAM
+
+        </p>
+
+        <h2>EXPERIENCE THE THREAT</h2>
+
+        <p>
+
+            Three realistic cybersecurity simulations.
+            Investigate the evidence and choose the safest response.
+
+        </p>
+
+        <div class="mission-preview">
+
+            <!-- Mission 01 -->
+
+            <article class="mission-card tilt-card">
+
+                <div class="mission-icon">
+
+                    <i data-lucide="mail-warning"></i>
+
+                </div>
+
+                <span>MISSION // 01</span>
+
+                <h3>THE PHISHING TRAP</h3>
+
+                <p>
+
+                    Investigate a suspicious banking email
+                    and identify credential theft attempts.
+
+                </p>
+
+                <small>100 XP</small>
+
+                <div class="mission-status">
+
+                    <i data-lucide="unlock"></i>
+
+                    BEGINNER LEVEL
+
+                </div>
+
+            </article>
+
+            <!-- Mission 02 -->
+
+            <article class="mission-card tilt-card">
+
+                <div class="mission-icon">
+
+                    <i data-lucide="bug"></i>
+
+                </div>
+
+                <span>MISSION // 02</span>
+
+                <h3>THE INFECTED SYSTEM</h3>
+
+                <p>
+
+                    Investigate suspicious system activity
+                    and learn how to contain malware.
+
+                </p>
+
+                <small>200 XP</small>
+
+                <div class="mission-status">
+
+                    <i data-lucide="shield"></i>
+
+                    INTERMEDIATE LEVEL
+
+                </div>
+
+            </article>
+
+            <!-- Mission 03 -->
+
+            <article class="mission-card tilt-card">
+
+                <div class="mission-icon">
+
+                    <i data-lucide="lock-keyhole"></i>
+
+                </div>
+
+                <span>MISSION // 03</span>
+
+                <h3>THE FINAL BREACH</h3>
+
+                <p>
+
+                    Respond to a simulated ransomware incident
+                    and identify a secure recovery strategy.
+
+                </p>
+
+                <small>300 XP</small>
+
+                <div class="mission-status">
+
+                    <i data-lucide="shield-alert"></i>
+
+                    ADVANCED LEVEL
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- Emergency Assistance -->
+
+    <section class="emergency-section">
+
+        <div class="emergency-content">
+
+            <div class="emergency-symbol">
+
+                <i data-lucide="siren"></i>
+
+            </div>
+
+            <div>
+
+                <p class="eyebrow">
+
+                    CYBER FIRST AID CENTER
+
+                </p>
+
+                <h2>EXPERIENCING A CYBER INCIDENT?</h2>
+
+                <p>
+
+                    For financial cyber fraud in India,
+                    immediately contact your bank or payment
+                    provider and call the national helpline.
+
+                </p>
+
+                <div class="emergency-actions">
+
+                    <a href="tel:1930" class="call-button">
+
+                        <i data-lucide="phone-call"></i>
+
+                        CALL 1930
+
+                    </a>
+
+                    <a href="{% url 'respond' %}"
+                       class="response-button">
+
+                        OPEN RESPONSE CENTER →
+
+                    </a>
+
+                </div>
+
+                <a href="https://cybercrime.gov.in/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="official-portal">
+
+                    National Cyber Crime Reporting Portal ↗
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- System Transmission Panel -->
+
+    <section class="transmission-section">
+
+        <div class="transmission-header">
+
+            <span class="status-dot"></span>
+
+            NEXUS DEFENSE SYSTEM LOG
+
+        </div>
+
+        <div class="transmission-logs">
+
+            <p>[SYSTEM] Cyber defense platform initialized.</p>
+
+            <p>[TRAIN] Interactive training simulations available.</p>
+
+            <p>[PROTECT] Digital safety assessment available.</p>
+
+            <p>[RESPOND] Cyber first aid protocols available.</p>
+
+            <p class="accent">
+
+                [READY] Your digital defense journey begins here.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Platform Disclaimer -->
+
+    <section class="platform-disclaimer">
+
+        <i data-lucide="info"></i>
+
+        <p>
+
+            The Last Signal is an educational cybersecurity
+            platform. It provides simulated training,
+            self-reported security assessments and general
+            incident response guidance. It does not scan
+            devices or directly resolve cyber incidents.
+
+        </p>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <span>© NEXUS CYBER DEFENSE NETWORK</span>
+
+        <span id="system-clock"></span>
+
+        <span>THE LAST SIGNAL // V2.0</span>
+
+    </footer>
+
+    <!-- JavaScript Files -->
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+    <script src="{% static 'js/experience.js' %}" defer></script>
+
+</body>
+
+</html>

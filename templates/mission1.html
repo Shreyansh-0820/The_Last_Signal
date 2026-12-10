@@ -1,0 +1,335 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>The Phishing Trap | The Last Signal</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/mission.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="mission-background"></div>
+
+    <header class="navigation">
+
+        <a href="{% url 'dashboard' %}">
+            ← MISSION CONTROL
+        </a>
+
+        <span>AGENT {{ user.username|upper }}</span>
+
+    </header>
+
+    <main class="mission-container">
+
+        <p class="eyebrow">
+            NEXUS CYBER DEFENSE / MISSION 01
+        </p>
+
+        <h1>THE PHISHING TRAP</h1>
+
+        <p class="description">
+            A suspicious email has been intercepted by NEXUS.
+            Investigate the evidence, identify the threat and
+            prevent credential theft.
+        </p>
+
+        {% if progress.mission1_completed %}
+
+        <section class="terminal">
+
+            <div class="terminal-header">
+                THREAT NEUTRALIZED
+            </div>
+
+            <div class="terminal-body">
+
+                <h2 class="success">
+                    MISSION COMPLETED
+                </h2>
+
+                <p class="reward">+100 XP</p>
+
+                <h3>What did you learn?</h3>
+
+                <p>
+                    Phishing is a cyberattack in which criminals
+                    impersonate trusted organizations to steal
+                    passwords, financial information or personal data.
+                </p>
+
+                <div class="security-guide">
+
+                    <h3>REAL-WORLD RESPONSE PROTOCOL</h3>
+
+                    <ol>
+
+                        <li>
+                            Do not click suspicious links
+                            or download unknown attachments.
+                        </li>
+
+                        <li>
+                            Verify the sender's email address.
+                        </li>
+
+                        <li>
+                            Never share passwords, PINs or OTPs.
+                        </li>
+
+                        <li>
+                            Contact the organization using
+                            its official website or phone number.
+                        </li>
+
+                        <li>
+                            Report the suspicious email as phishing.
+                        </li>
+
+                        <li>
+                            If you entered your credentials,
+                            change your password from a trusted device
+                            and enable two-factor authentication.
+                        </li>
+
+                    </ol>
+
+                </div>
+
+                <p>
+                    For financial cyber fraud in India,
+                    contact your bank immediately and report
+                    the incident through 1930 or the official
+                    cybercrime reporting portal.
+                </p>
+
+                <a href="https://cybercrime.gov.in/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="official-link">
+
+                    OFFICIAL CYBERCRIME PORTAL ↗
+
+                </a>
+
+                <br><br>
+
+                <a href="{% url 'dashboard' %}"
+                   class="submit-button">
+
+                    CONTINUE TO NEXT MISSION →
+
+                </a>
+
+            </div>
+
+        </section>
+
+        {% else %}
+
+        <section class="terminal">
+
+            <div class="terminal-header">
+
+                INTERCEPTED EMAIL // EVIDENCE 01
+
+                <span class="threat-label">
+                    SUSPICIOUS
+                </span>
+
+            </div>
+
+            <div class="terminal-body">
+
+                <div class="email-evidence">
+
+                    <p>
+                        <strong>FROM:</strong>
+                        security@bank-verification.example
+                    </p>
+
+                    <p>
+                        <strong>TO:</strong>
+                        {{ user.username }}@nexus.example
+                    </p>
+
+                    <p>
+                        <strong>SUBJECT:</strong>
+                        Urgent Account Verification Required
+                    </p>
+
+                    <hr>
+
+                    <h3>Dear Customer,</h3>
+
+                    <p>
+                        Your bank account has been temporarily
+                        restricted due to suspicious activity.
+                    </p>
+
+                    <p>
+                        You must verify your password and OTP
+                        within 30 minutes to avoid permanent
+                        account suspension.
+                    </p>
+
+                    <div class="fake-link">
+
+                        VERIFY ACCOUNT NOW
+
+                    </div>
+
+                    <p class="simulation-note">
+                        Simulated email — link intentionally disabled.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="terminal investigation-panel">
+
+            <div class="terminal-header">
+                INVESTIGATION // ANALYSE EVIDENCE
+            </div>
+
+            <div class="terminal-body">
+
+                <details class="evidence-card">
+
+                    <summary>01 — Inspect Sender</summary>
+
+                    <p>
+                        The sender is using an unverified domain
+                        instead of the bank's known official domain.
+                    </p>
+
+                </details>
+
+                <details class="evidence-card">
+
+                    <summary>02 — Inspect Message</summary>
+
+                    <p>
+                        The message creates urgency by threatening
+                        account suspension within 30 minutes.
+                        This is a common social engineering technique.
+                    </p>
+
+                </details>
+
+                <details class="evidence-card">
+
+                    <summary>03 — Inspect Verification Link</summary>
+
+                    <p>
+                        The destination is an unverified website
+                        requesting sensitive credentials and an OTP.
+                    </p>
+
+                </details>
+
+            </div>
+
+        </section>
+
+        <section class="terminal investigation-panel">
+
+            <div class="terminal-header">
+                RESPONSE PROTOCOL
+            </div>
+
+            <div class="terminal-body">
+
+                <h3>Agent, what is your next action?</h3>
+
+                <form method="POST" class="response-form">
+
+                    {% csrf_token %}
+
+                    <label class="response-option">
+
+                        <input type="radio"
+                               name="answer"
+                               value="CLICK"
+                               required>
+
+                        Click the link and verify the account.
+
+                    </label>
+
+                    <label class="response-option">
+
+                        <input type="radio"
+                               name="answer"
+                               value="REPLY">
+
+                        Reply to the sender with the OTP.
+
+                    </label>
+
+                    <label class="response-option">
+
+                        <input type="radio"
+                               name="answer"
+                               value="REPORT">
+
+                        Avoid the link, verify through official
+                        bank channels and report the email.
+
+                    </label>
+
+                    <label class="response-option">
+
+                        <input type="radio"
+                               name="answer"
+                               value="FORWARD">
+
+                        Forward the email to other users.
+
+                    </label>
+
+                    {% if error %}
+
+                        <p class="error">
+                            {{ error }}
+                        </p>
+
+                    {% endif %}
+
+                    <button type="submit"
+                            class="submit-button">
+
+                        EXECUTE RESPONSE →
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+</body>
+
+</html>
